@@ -1,0 +1,10 @@
+<USER_REQUEST>
+coba masukan logo dan data jadwal kelas ini
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-09T13:04:58+07:00.
+
+The user has uploaded 1 image(s):
+- C:/Users/Kang Cilord/.gemini/antigravity/brain/0baceae1-d619-4861-9483-52cdeafcd7d6/.user_uploaded/media_1794204263735_b339df09.jpg
+You can embed this image in an artifact if you need the USER to review it.
+</ADDITIONAL_METADATA>

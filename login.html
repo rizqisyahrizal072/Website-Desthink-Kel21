@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Akun - KelasKita UPI Kampus di Cibiru</title>
+  <link rel="icon" type="image/jpeg" href="logo_kelaskita.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const target = params.get('redirect') === 'operator.html' ? 'operator.html' : 'index.html';
+      if (window.KelasKitaAuth) {
+        window.KelasKitaAuth.redirectIfAuthenticated(target);
+      }
+    })();
+
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            'upi-red': '#990000',
+            'upi-dark': '#6b0000',
+            'rose-card': '#fff5f6',
+            'rose-pill': '#ffe4e8',
+            'rose-border': '#fecdd6',
+            'crimson-hero': '#800a1b'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #faf5f6; }
+    ::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
+  </style>
+</head>
+<body class="bg-[#faf5f6] text-slate-800 min-h-screen flex flex-col font-sans selection:bg-rose-500 selection:text-white">
+
+  <!-- Top Strip -->
+  <div class="bg-white/80 backdrop-blur-md border-b border-rose-100 text-slate-600 text-xs py-2 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-upi-red border border-rose-200">
+          <span class="w-2 h-2 rounded-full bg-upi-red animate-pulse"></span>
+          KAMPUS CIBIRU
+        </span>
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <span class="hidden sm:inline font-medium text-slate-500">Portal Terpadu Jadwal & Ruang Kuliah</span>
+      </div>
+      <div class="text-[11px] font-bold text-slate-500">
+        <i class="fa-solid fa-shield-halved text-upi-red mr-1"></i> Akses Terautentikasi
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-[32px] border border-rose-100 shadow-[0_20px_60px_rgb(153,0,0,0.08)] overflow-hidden">
+
+      <!-- Left Branding Panel -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#700b1a] via-[#990000] to-[#c41e3a] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-15">
+          <svg class="w-full h-full object-cover" viewBox="0 0 400 500" fill="none" preserveAspectRatio="none">
+            <circle cx="340" cy="70" r="110" fill="#ffffff" />
+            <path d="M0,360 C120,440 240,300 400,380 L400,500 L0,500 Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <div class="relative z-10 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-md overflow-hidden flex items-center justify-center">
+              <img src="logo_kelaskita.jpg" alt="Logo KelasKita" class="w-full h-full object-contain rounded-xl">
+            </div>
+            <div>
+              <div class="font-black text-xl tracking-tight leading-none">KelasKita</div>
+              <div class="text-[11px] text-rose-200 font-bold uppercase tracking-wider mt-1">UPI Kampus di Cibiru</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 border border-white/25 text-rose-100">
+              <i class="fa-solid fa-graduation-cap"></i> Sistem Akademik Terpadu
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-black leading-tight">
+              Masuk ke Portal KelasKita
+            </h1>
+            <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+              Pantau aktivitas 31 ruang kuliah secara real-time, kelola jadwal perkuliahan 6 prodi, ajukan peminjaman ruang, dan kelola Mading Ormawa.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-8 mt-8 border-t border-white/20 space-y-2 text-xs text-rose-100">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-300"></i>
+            <span>562 Jadwal Perkuliahan Aktif</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-300"></i>
+            <span>31 Ruang & Lab Terintegrasi</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-300"></i>
+            <span>Mading Proker & Open Recruitment Ormawa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form Panel -->
+      <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-upi-red font-bold text-xs border border-rose-200">
+            <i class="fa-solid fa-user-lock"></i>
+            <span>Autentikasi Akun</span>
+          </div>
+          <h2 class="text-2xl font-black text-slate-900 tracking-tight pt-1">Selamat Datang Kembali</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Silakan masuk menggunakan username atau email akun Anda untuk mengakses dashboard.
+          </p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="login-error" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-exclamation text-upi-red text-base"></i>
+          <span id="login-error-text">Username atau password salah</span>
+        </div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label for="login-identifier" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Username atau Email
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-400 text-xs"></i>
+              <input
+                type="text"
+                id="login-identifier"
+                required
+                autocomplete="username"
+                placeholder="Masukkan username atau email..."
+                class="w-full bg-rose-50/40 border border-rose-200 focus:border-upi-red focus:bg-white rounded-full pl-10 pr-4 py-3 text-xs sm:text-sm font-semibold text-slate-900 outline-none transition"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-4 top-3.5 text-slate-400 text-xs"></i>
+              <input
+                type="password"
+                id="login-password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan password..."
+                class="w-full bg-rose-50/40 border border-rose-200 focus:border-upi-red focus:bg-white rounded-full pl-10 pr-11 py-3 text-xs sm:text-sm font-semibold text-slate-900 outline-none transition"
+              >
+              <button
+                type="button"
+                onclick="togglePasswordVisibility()"
+                class="absolute right-3.5 top-2.5 p-1 text-slate-400 hover:text-upi-red cursor-pointer transition"
+                title="Tampilkan / Sembunyikan Password"
+              >
+                <i id="login-eye-icon" class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="login-submit-btn"
+            class="w-full py-3.5 rounded-full bg-upi-red hover:bg-rose-800 text-white font-black text-xs sm:text-sm transition shadow-md cursor-pointer flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Masuk ke Dashboard</span>
+          </button>
+        </form>
+
+        <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100 text-[11px] text-slate-600 flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-info text-upi-red mt-0.5"></i>
+          <div>
+            <span class="font-bold text-slate-800">Keamanan Sesi Aktif:</span> Akses dashboard dan portal operator hanya tersedia setelah login menggunakan akun yang terdaftar.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-4 px-4">
+    Universitas Pendidikan Indonesia Kampus di Cibiru &copy; 2026 &bull; KelasKita
+  </footer>
+
+  <script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('login-eye-icon');
+      if (!input || !icon) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash text-sm';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye text-sm';
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('login-identifier').value;
+      const password = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+      const errText = document.getElementById('login-error-text');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      errBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75');
+
+      try {
+        const res = await window.KelasKitaAuth.login(identifier, password);
+        if (res.ok) {
+          const params = new URLSearchParams(window.location.search);
+          const target = params.get('redirect') === 'operator.html' ? 'operator.html' : 'index.html';
+          window.location.replace(target);
+        } else {
+          errText.textContent = res.error || 'Username atau password salah';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errText.textContent = 'Username atau password salah';
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75');
+      }
+    }
+  </script>
+</body>
+</html>
